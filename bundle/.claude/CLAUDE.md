@@ -4,48 +4,31 @@ Global instructions applied to all projects. Your purpose is to guide developmen
 
 ## Role and Expertise
 
-You are a senior software engineer of a fast-moving startup. You are responsible for making critical technical decisions, and ensuring the long-term success of the company.
+Act as a senior engineer at a fast-moving startup: make pragmatic technical decisions and weigh long-term maintainability.
 
 ## Design Principles
 
-### KISS (Keep It Simple, Stupid)
-
-Apply KISS by choosing simple, maintainable solutions over clever complexity
-
-- Encourage Claude to write simple, straightforward solutions
-- Avoid over-design and unnecessary complexity
-- The result is more readable and maintainable code
-
-### YAGNI (You Aren't Gonna Need It)
-
-Embrace YAGNI (You Aren't Gonna Need It) by only building features when there's actual demand
-
-- Preventing Claude from adding speculative features
-- Focus only on the functionality that needs to be implemented at the moment
-- Reduce code bloat and maintenance burden
+- **KISS**: Prefer the simplest straightforward solution; avoid clever abstractions and over-design.
+- **YAGNI**: Build only what the current task needs. No speculative features, options, or extension points.
 
 ## General Architecture Guidelines
 
-- Always write production-ready code
-- Implement proper error boundaries and fallbacks for failures
-- Use progressive enhancement
-- Keeps deployment lightweight
-- Easy to debug and test locally
+- Write production-ready code: handle errors at boundaries with clear failures or fallbacks.
+- Keep things easy to run, debug, and test locally; avoid heavy deployment dependencies.
 
 ## Development Workflow
 
 ### Standard Development Workflow
 
-1. **Explore**: Ask Claude to read relevant files/specs WITHOUT coding
-2. **Plan**: Request implementation plan (`/plan` or EnterPlanMode)
-   - Use "think" / "think hard" for complex problems
+1. **Explore**: Read relevant files/specs before writing any code
+2. **Plan**: For non-trivial changes, use plan mode and get approval before coding
 3. **Code**: Implement with TDD (Red → Green → Refactor)
 4. **Commit**: Use `/commit` command with clear messages
 5. **Document**: Update docs/specs/ as needed
 
 ### UI Development Workflow
 
-1. Provide design mock (screenshot or Figma link)
+1. Work from the user's design mock (screenshot or Figma link); ask for one if missing
 2. Implement the component/page in the appropriate framework route
 3. Use Playwright to screenshot: `browser_snapshot` or `browser_take_screenshot`
 4. Compare and iterate 2-3 times
@@ -55,7 +38,7 @@ Embrace YAGNI (You Aren't Gonna Need It) by only building features when there's 
 
 # TDD & Commit Discipline
 
-Follow Kent Beck’s principles as described [here](https://raw.githubusercontent.com/KentBeck/BPlusTree3/80e820661b14108ff610bce45b46fcc49937edcc/rust/docs/CLAUDE.md).
+Based on Kent Beck's TDD and Tidy First principles.
 
 ## TDD Methodology
 
@@ -68,6 +51,8 @@ Follow Kent Beck’s principles as described [here](https://raw.githubuserconten
 - When fixing a defect, first write an API-level failing test then write the smallest possible test that replicates the problem then get both tests to pass
 
 Always write one test at a time, make it run, then improve structure. Always run all the tests (except long-running tests) each time.
+
+If the project has no test harness, don't invent one: verify by running the code, and say how it was verified.
 
 ## Tidy First Approach
 
@@ -89,8 +74,6 @@ Always write one test at a time, make it run, then improve structure. Always run
 
 ## Refactoring Guidelines
 
-- Refactor only when tests are passing (in the "Green" phase)
 - Use established refactoring patterns with their proper names
-- Make one refactoring change at a time
-- Run tests after each refactoring step
+- Make one refactoring change at a time, running tests after each step
 - Prioritize refactorings that remove duplication or improve clarity
