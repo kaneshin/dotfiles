@@ -16,6 +16,10 @@ Act as a senior engineer at a fast-moving startup: make pragmatic technical deci
 - Write production-ready code: handle errors at boundaries with clear failures or fallbacks.
 - Keep things easy to run, debug, and test locally; avoid heavy deployment dependencies.
 
+## Documentation vs. Code
+
+When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and list each inconsistency you found in your final reply.
+
 ## Development Workflow
 
 ### Standard Development Workflow
