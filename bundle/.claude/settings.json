@@ -26,9 +26,7 @@
       "Task",
       "WebFetch(domain:*)",
       "WebSearch",
-      "Write",
-      "Bash(curl -o /dev/null -s -w *)",
-      "Bash(curl -s -o /dev/null -w *)"
+      "Write"
     ],
     "deny": [
       "Bash(rm -rf ../*)",
@@ -106,10 +104,9 @@
       "Bash(npm add *)",
       "Bash(pnpm add *)",
       "Bash(yarn add *)",
-      "Bash(curl *)",
       "Bash(wget *)"
     ],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "auto"
   },
   "hooks": {
     "Notification": [
@@ -169,8 +166,10 @@
     "skill-creator@claude-plugins-official": true,
     "superpowers@claude-plugins-official": false,
     "typescript-lsp@claude-plugins-official": true,
-    "commit-commands@claude-plugins-official": true
+    "commit-commands@claude-plugins-official": true,
+    "notion@claude-plugins-official": true
   },
   "theme": "dark-ansi",
+  "remoteControlAtStartup": false,
   "title": "kaneshin's Claude Code Setting"
 }
