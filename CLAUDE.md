@@ -10,12 +10,14 @@ Dotfiles management tool + kaneshin's personal dotfiles.
 - `./tests/layout_test.sh` - Run tmux layout script tests
 - `./tests/permissions_test.sh` - Run permissions hook tests
 - `./tests/claude-md-audit_test.sh` - Run CLAUDE.md audit hook tests
+- `for t in tests/*_test.sh; do ./$t || echo "FAILED: $t"; done` - Run all tests
 
 ## Architecture
 
 - `bin/dotfiles` - Entry point (symlink to libexec/dotfiles)
 - `libexec/` - Subcommands (dotfiles-install, dotfiles-help, dotfiles-version)
 - `bundle/` - Dotfiles to install (shell configs, vim, tmux, emacs, claude, etc.)
+  - `bundle/.tmux/layout` - tmux layout script (tested by tests/layout_test.sh)
   - `bundle/.claude/hooks/permissions.sh` - Bash PreToolUse permission hook
   - `bundle/.claude/hooks/claude-md-audit.sh` - Edit/Write PostToolUse hook; asks Claude to audit any edited CLAUDE.md with claude-md-improver
 - `tests/` - Bash tests (`./tests/<name>_test.sh`) for the tmux layout script and Claude hooks
@@ -27,6 +29,7 @@ Dotfiles management tool + kaneshin's personal dotfiles.
 - `DOTFILES_ROOT` env var defaults to `~/.dotfiles` if unset.
 - All shell scripts must be Bash 3.2 compatible (macOS `/bin/bash`) — no associative arrays, no `&>>`, no `|&`.
 - `bundle/.claude/CLAUDE.md` is symlinked to `~/.claude/CLAUDE.md` — it is a **global** file affecting all projects. Do not add project-specific content there.
-- `bundle/.claude/` contains Claude Code settings, hooks, and commands — edits here affect all Claude Code usage after `dotfiles install bundle`.
-- A new file under `bundle/.claude/hooks/` is not live until `dotfiles install bundle` links it, but `settings.json` is already symlinked — register a hook there only after installing its script, or every matching tool call errors.
+- `bundle/.claude/` contains Claude Code settings, hooks, and commands — edits to already-linked files are live immediately in all Claude Code usage.
+- A new file under `bundle/.claude/hooks/` is not live until `./bin/dotfiles install bundle` links it, but `settings.json` is already symlinked — register a hook there only after installing its script, or every matching tool call errors.
+- Run test scripts directly (`./tests/x_test.sh`), never as `bash x` or `sh x` — those are denied by settings.json.
 - Installation creates file-level symlinks for directories (not directory-level symlinks), so individual files inside e.g. `.vim/` are symlinked, not the `.vim/` directory itself.
