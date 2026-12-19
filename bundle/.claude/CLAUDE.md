@@ -70,7 +70,7 @@ Based on Kent Beck's TDD and Tidy First principles.
 - Repeat the cycle for new functionality
 - When fixing a defect, first write an API-level failing test then write the smallest possible test that replicates the problem then get both tests to pass
 
-Always run all the tests (except long-running tests) each time.
+Write one test at a time and make it pass before the next. Always run all the tests (except long-running tests) each time.
 
 If the project has no test harness, don't invent one: verify by running the code end to end. Report the commands you ran and what they showed, and say what was not verified.
 
@@ -90,7 +90,7 @@ If the project has no test harness, don't invent one: verify by running the code
      (if a test was already failing before your change, leave it alone, say so, and ask before committing)
   2. ALL compiler/linter warnings have been resolved
   3. The change represents a single logical unit of work
-  4. The message states whether the commit is structural or behavioral
+  4. The message states whether the commit is structural or behavioral (documentation-only changes count as structural)
 - Use small, frequent commits rather than large, infrequent ones
 - Stage and commit only the changes for the current task; leave unrelated working-tree changes alone
 - Write the subject in the imperative mood ("Add X", not "Added X"), with no trailing period
