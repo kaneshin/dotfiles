@@ -49,6 +49,22 @@ test_edit_of_claude_md_requests_audit() {
   fi
 }
 
+test_audit_request_demands_full_checklist() {
+  echo "Test: the audit request requires checking the whole file"
+  local out ctx item
+  out=$(run_hook Edit /repo/CLAUDE.md)
+  ctx=$(context_of "$out")
+  for item in "whole file" "every documented command" "every listed path exists" \
+    "every existing file" "every claim" "conflicts" \
+    "Do not run commands that overwrite"; do
+    if [[ "$ctx" == *"$item"* ]]; then
+      pass "checklist includes '$item'"
+    else
+      fail "checklist includes '$item'" "Got context: '$ctx'"
+    fi
+  done
+}
+
 test_write_of_nested_claude_md_requests_audit() {
   echo "Test: writing a nested CLAUDE.md asks for an audit"
   local out ctx
@@ -91,6 +107,7 @@ echo "====================================="
 echo ""
 
 test_edit_of_claude_md_requests_audit
+test_audit_request_demands_full_checklist
 test_write_of_nested_claude_md_requests_audit
 test_other_files_stay_silent
 test_input_without_file_path_is_silent
