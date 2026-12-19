@@ -61,7 +61,7 @@ Based on Kent Beck's TDD and Tidy First principles.
 ## TDD Methodology
 
 - Start by writing a failing test that defines a small increment of functionality
-- Use meaningful test names that describe behavior (e.g., "shouldSumTwoPositiveNumbers")
+- Use meaningful test names that describe behavior (e.g., "sums two positive numbers"), written in the project's naming style
 - Before writing a test, name the bug it would catch. Test behavior through public interfaces; don't assert implementation structure or source-code strings
 - Prefer real components over mocks; mock only at slow or external boundaries
 - Make test failures clear and informative
