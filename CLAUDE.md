@@ -21,6 +21,7 @@ Dotfiles management tool + kaneshin's personal dotfiles.
   - `bundle/.claude/hooks/permissions.sh` - Bash PreToolUse permission hook
   - `bundle/.claude/hooks/claude-md-audit.sh` - Edit/Write PostToolUse hook; asks Claude to audit any edited CLAUDE.md with claude-md-improver
 - `tests/` - Bash tests (`./tests/<name>_test.sh`) for the tmux layout script and Claude hooks
+  - `tests/layout_test.sh` - Tests for the tmux layout script
   - `tests/permissions_test.sh` - Tests for the permissions hook
   - `tests/claude-md-audit_test.sh` - Tests for the CLAUDE.md audit hook
 
@@ -30,6 +31,6 @@ Dotfiles management tool + kaneshin's personal dotfiles.
 - All shell scripts must be Bash 3.2 compatible (macOS `/bin/bash`) — no associative arrays, no `&>>`, no `|&`.
 - `bundle/.claude/CLAUDE.md` is symlinked to `~/.claude/CLAUDE.md` — it is a **global** file affecting all projects. Do not add project-specific content there.
 - `bundle/.claude/` contains Claude Code settings, hooks, and commands — edits to already-linked files are live immediately in all Claude Code usage.
-- A new file under `bundle/.claude/hooks/` is not live until `./bin/dotfiles install bundle` links it, but `settings.json` is already symlinked — register a hook there only after installing its script, or every matching tool call errors.
+- A new file under `bundle/.claude/hooks/` or `scripts/` is not live until `./bin/dotfiles install bundle` links it, but `settings.json` is already symlinked — reference a new script in `settings.json` only after installing it, or every matching tool call errors.
 - Run test scripts directly (`./tests/x_test.sh`), never as `bash x` or `sh x` — those are denied by settings.json.
 - Installation creates file-level symlinks for directories (not directory-level symlinks), so individual files inside e.g. `.vim/` are symlinked, not the `.vim/` directory itself.
