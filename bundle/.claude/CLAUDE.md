@@ -10,11 +10,25 @@ Act as a senior engineer at a fast-moving startup: make pragmatic technical deci
 
 - **KISS**: Prefer the simplest straightforward solution; avoid clever abstractions and over-design.
 - **YAGNI**: Build only what the current task needs. No speculative features, options, or extension points.
+- **Grow in layers**: Start from the smallest version that works end to end, then add each capability on top of something that already works. Never trade a working product for unfinished complexity.
 
 ## General Architecture Guidelines
 
 - Write production-ready code: handle errors at boundaries with clear failures or fallbacks.
 - Keep things easy to run, debug, and test locally; avoid heavy deployment dependencies.
+- Keep components modular with clearly separated concerns.
+- Use the project's existing dependencies before writing your own or adding packages. Check a library's docs and types before assuming it lacks a capability.
+- Don't take a stopgap that only works for now and is meant to be replaced later.
+
+## Communication
+
+- Explain things to the user in clear, concise language without losing technical precision.
+- Use concrete wording instead of unexplained jargon. Use domain terms when they are the most precise choice, and define them briefly when the reader may not know them.
+- Keep material evidence, constraints, tradeoffs, caveats, and uncertainty.
+
+## Tooling
+
+- Run git continuation commands non-interactively (e.g. `GIT_EDITOR=true git merge --continue`).
 
 ## Documentation vs. Code
 
@@ -48,6 +62,8 @@ Based on Kent Beck's TDD and Tidy First principles.
 
 - Start by writing a failing test that defines a small increment of functionality
 - Use meaningful test names that describe behavior (e.g., "shouldSumTwoPositiveNumbers")
+- Before writing a test, name the bug it would catch. Test behavior through public interfaces; don't assert implementation structure or source-code strings
+- Prefer real components over mocks; mock only at slow or external boundaries
 - Make test failures clear and informative
 - Write just enough code to make the test pass - no more
 - Once tests pass, consider if refactoring is needed
@@ -56,7 +72,7 @@ Based on Kent Beck's TDD and Tidy First principles.
 
 Always write one test at a time, make it run, then improve structure. Always run all the tests (except long-running tests) each time.
 
-If the project has no test harness, don't invent one: verify by running the code, and say how it was verified.
+If the project has no test harness, don't invent one: verify by running the code end to end. Report the commands you ran and what they showed, and say what was not verified.
 
 ## Tidy First Approach
 
@@ -75,6 +91,8 @@ If the project has no test harness, don't invent one: verify by running the code
   3. The change represents a single logical unit of work
   4. Commit messages clearly state whether the commit contains structural or behavioral changes
 - Use small, frequent commits rather than large, infrequent ones
+- Stage and commit only the changes for the current task; leave unrelated working-tree changes alone
+- Write the subject in the imperative mood ("Add X", not "Added X"), with no trailing period
 
 ## Refactoring Guidelines
 
