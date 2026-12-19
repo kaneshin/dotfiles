@@ -131,7 +131,17 @@
         ]
       }
     ],
-    "PostToolUse": [],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/claude-md-audit.sh"
+          }
+        ]
+      }
+    ],
     "SubagentStop": [],
     "SessionEnd": [
       {
