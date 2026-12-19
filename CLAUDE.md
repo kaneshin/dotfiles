@@ -4,9 +4,9 @@ Dotfiles management tool + kaneshin's personal dotfiles.
 
 ## Commands
 
-- `dotfiles install bundle` - Install dotfiles (symlinks bundle/ files to $HOME)
-- `dotfiles install --dry-run bundle` - Preview installation (symlinks to /tmp/sandbox)
-- `dotfiles install --force bundle` - Overwrite existing files
+- `./bin/dotfiles install bundle` - Install dotfiles (symlinks bundle/ files to $HOME)
+- `./bin/dotfiles install --dry-run bundle` - Preview installation (symlinks to /tmp/sandbox)
+- `./bin/dotfiles install --force bundle` - Overwrite existing files
 - `./tests/layout_test.sh` - Run tmux layout script tests
 - `./tests/permissions_test.sh` - Run permissions hook tests
 - `./tests/claude-md-audit_test.sh` - Run CLAUDE.md audit hook tests
@@ -18,7 +18,7 @@ Dotfiles management tool + kaneshin's personal dotfiles.
 - `bundle/` - Dotfiles to install (shell configs, vim, tmux, emacs, claude, etc.)
   - `bundle/.claude/hooks/permissions.sh` - Bash PreToolUse permission hook
   - `bundle/.claude/hooks/claude-md-audit.sh` - Edit/Write PostToolUse hook; asks Claude to audit any edited CLAUDE.md with claude-md-improver
-- `tests/` - Bash tests for tmux layout script
+- `tests/` - Bash tests (`./tests/<name>_test.sh`) for the tmux layout script and Claude hooks
   - `tests/permissions_test.sh` - Tests for the permissions hook
   - `tests/claude-md-audit_test.sh` - Tests for the CLAUDE.md audit hook
 
