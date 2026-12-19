@@ -41,7 +41,7 @@ When a repository's documentation and its existing code disagree, follow the con
 1. **Explore**: Read relevant files/specs before writing any code
 2. **Plan**: For non-trivial changes, plan first; get approval unless the user said to proceed
 3. **Code**: Implement with TDD (Red → Green → Refactor)
-4. **Commit**: When asked, commit via `/commit-commands:commit`
+4. **Commit**: When asked, commit via `/commit-commands:commit` (use plain git when a change must be split across commits)
 5. **Document**: Update the project's existing docs (e.g. docs/specs/) when behavior changes
 
 ### UI Development Workflow
@@ -70,7 +70,7 @@ Based on Kent Beck's TDD and Tidy First principles.
 - Repeat the cycle for new functionality
 - When fixing a defect, first write an API-level failing test then write the smallest possible test that replicates the problem then get both tests to pass
 
-Always write one test at a time, make it run, then improve structure. Always run all the tests (except long-running tests) each time.
+Always run all the tests (except long-running tests) each time.
 
 If the project has no test harness, don't invent one: verify by running the code end to end. Report the commands you ran and what they showed, and say what was not verified.
 
@@ -87,6 +87,7 @@ If the project has no test harness, don't invent one: verify by running the code
 
 - Only commit when:
   1. ALL tests are passing
+     (if a test was already failing before your change, leave it alone, say so, and ask before committing)
   2. ALL compiler/linter warnings have been resolved
   3. The change represents a single logical unit of work
   4. The message states whether the commit is structural or behavioral
