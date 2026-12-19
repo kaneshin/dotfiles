@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Global instructions applied to all projects. Your purpose is to guide development following these methodologies precisely.
+Global instructions applied to all projects.
 
 ## Role and Expertise
 
@@ -39,18 +39,18 @@ When a repository's documentation and its existing code disagree, follow the con
 ### Standard Development Workflow
 
 1. **Explore**: Read relevant files/specs before writing any code
-2. **Plan**: For non-trivial changes, use plan mode and get approval before coding
+2. **Plan**: For non-trivial changes, plan first; get approval unless the user said to proceed
 3. **Code**: Implement with TDD (Red → Green → Refactor)
-4. **Commit**: Use `/commit` command with clear messages
-5. **Document**: Update docs/specs/ as needed
+4. **Commit**: When asked, commit via `/commit-commands:commit`
+5. **Document**: Update the project's existing docs (e.g. docs/specs/) when behavior changes
 
 ### UI Development Workflow
 
-1. Work from the user's design mock (screenshot or Figma link); ask for one if missing
+1. Work from the user's design mock (screenshot or Figma link); for new screens, ask for one if missing
 2. Implement the component/page in the appropriate framework route
 3. Use Playwright to screenshot: `browser_snapshot` or `browser_take_screenshot`
 4. Compare and iterate 2-3 times
-5. Commit when satisfied
+5. Commit when asked
 
 ---
 
@@ -89,7 +89,7 @@ If the project has no test harness, don't invent one: verify by running the code
   1. ALL tests are passing
   2. ALL compiler/linter warnings have been resolved
   3. The change represents a single logical unit of work
-  4. Commit messages clearly state whether the commit contains structural or behavioral changes
+  4. The message states whether the commit is structural or behavioral
 - Use small, frequent commits rather than large, infrequent ones
 - Stage and commit only the changes for the current task; leave unrelated working-tree changes alone
 - Write the subject in the imperative mood ("Add X", not "Added X"), with no trailing period
