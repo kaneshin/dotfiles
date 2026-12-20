@@ -41,14 +41,14 @@ When a repository's documentation and its existing code disagree, follow the con
 1. **Explore**: Read relevant files/specs before writing any code
 2. **Plan**: For non-trivial changes, plan first; get approval unless the user said to proceed
 3. **Code**: Implement with TDD (Red → Green → Refactor)
-4. **Commit**: When asked, commit via `/commit-commands:commit` (use plain git when a change must be split across commits)
+4. **Commit**: When asked, run the tests, then commit via `/commit-commands:commit` (use plain git when a change must be split across commits)
 5. **Document**: Update the project's existing docs (e.g. docs/specs/) when behavior changes
 
 ### UI Development Workflow
 
 1. Work from the user's design mock (screenshot or Figma link); for new screens, ask for one if missing
 2. Implement the component/page in the appropriate framework route
-3. Use Playwright to screenshot: `browser_snapshot` or `browser_take_screenshot`
+3. Use Playwright to screenshot: `browser_snapshot` or `browser_take_screenshot`; if Playwright is unavailable, say so and ask how to proceed instead of skipping the comparison
 4. Compare and iterate 2-3 times
 5. Commit when asked
 
@@ -88,7 +88,8 @@ If the project has no test harness, don't invent one: verify by running the code
 - Only commit when:
   1. ALL tests are passing
      (if a test was already failing before your change, leave it alone, say so, and ask before committing)
-  2. ALL compiler/linter warnings have been resolved
+  2. The change introduces no compiler/linter warnings
+     (leave pre-existing warnings alone and say so)
   3. The change represents a single logical unit of work
   4. The message states whether the commit is structural or behavioral (documentation-only changes count as structural)
 - Use small, frequent commits rather than large, infrequent ones
