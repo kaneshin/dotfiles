@@ -6,25 +6,22 @@
   },
   "respectGitignore": false,
   "cleanupPeriodDays": 365,
-  "env": {},
   "attribution": {
     "commit": "Co-Authored-By: Claude <noreply@anthropic.com>",
     "pr": ""
   },
   "permissions": {
     "allow": [
+      "Agent",
       "Bash",
       "Edit",
       "ExitPlanMode",
       "Glob",
       "Grep",
-      "LS",
       "LSP",
-      "MultiEdit",
       "Read",
       "Skill",
-      "Task",
-      "WebFetch(domain:*)",
+      "WebFetch",
       "WebSearch",
       "Write"
     ],
@@ -142,7 +139,6 @@
         ]
       }
     ],
-    "SubagentStop": [],
     "SessionEnd": [
       {
         "matcher": "prompt_input_exit",
