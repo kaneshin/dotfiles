@@ -206,6 +206,41 @@ test_pipe_with_complex_commands() {
   assert_return_code 0 "$rc" "ls -al | head allowed with both in allow list"
 }
 
+test_bundle_settings_deny_rules() {
+  echo "Testing deny rules in bundle/.claude/settings.json..."
+  cp "$SCRIPT_DIR/../bundle/.claude/settings.json" "$TEST_TMP_DIR/.claude/settings.json"
+
+  local rc cmd
+  for cmd in \
+    "chmod 777 foo" \
+    "chmod -R 777 foo" \
+    "rm -fr /" \
+    "rm -fr ~" \
+    "rm -fr ~/*" \
+    "git push --force" \
+    "git push --force origin main" \
+    "git push --force-with-lease origin main" \
+    "git push -f" \
+    "git push -f origin main" \
+    "git push origin main --force" \
+    "git push origin main -f" \
+    "git restore foo.txt" \
+    "git branch -D feature"; do
+    run_permissions "$cmd" && rc=0 || rc=$?
+    assert_return_code 2 "$rc" "$cmd denied"
+  done
+
+  for cmd in \
+    "chmod 755 foo" \
+    "git push origin main" \
+    "git push -u origin feature-fix" \
+    "git push --follow-tags" \
+    "git branch -d feature"; do
+    run_permissions "$cmd" && rc=0 || rc=$?
+    assert_return_code 0 "$rc" "$cmd allowed"
+  done
+}
+
 # =============================================================================
 # Run Tests
 # =============================================================================
@@ -226,6 +261,7 @@ test_whitespace_trimming
 test_deny_before_allow
 test_pattern_conversion
 test_pipe_with_complex_commands
+test_bundle_settings_deny_rules
 
 echo ""
 echo "================================="
